@@ -1,0 +1,9 @@
+{
+  "name": "file-versioning-demo",
+  "private": true,
+  "type": "module",
+  "description": "Supabase Storage object versioning: overwrite, read old versions, restore, delete and recover",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  }
+}

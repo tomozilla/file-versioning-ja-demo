@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提出書類ボックス</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <!-- supabase-js をCDNから読み込み（バージョン固定） -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>提出書類ボックス（サンプル）</h1>
+      <p class="sub">新入社員が入社書類を出す場所です。人事は差し替え前の版も見られて、古い版に戻せます。</p>
+      <div id="who" hidden><span id="who-text"></span> <button id="logout" class="link">ログアウト</button></div>
+    </header>
+
+    <section id="login" class="card">
+      <h2>ログイン</h2>
+      <form id="login-form">
+        <label>メールアドレス <input id="email" type="email" autocomplete="username" required></label>
+        <label>パスワード <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">ログイン</button>
+      </form>
+      <p class="hint">デモ用ユーザー専用（ダッシュボードで作成）。このページは公開用キー（publishable key）で動き、誰が何を見られるかはStorageのRLSポリシーで決まります。</p>
+    </section>
+
+    <section id="newhire" hidden></section>
+    <section id="hr" hidden></section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document box</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <!-- supabase-js from a CDN, version pinned -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Document box</h1>
+      <p class="sub">New hires hand in their paperwork here. HR sees every replaced version and can bring an old one back.</p>
+      <div id="who" hidden><span id="who-text"></span> <button id="logout" class="link">Sign out</button></div>
+    </header>
+
+    <section id="login" class="card">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="hint">Demo users only (created in the dashboard). This page uses the publishable key; access is decided by Storage RLS policies.</p>
+    </section>
+
+    <section id="newhire" hidden></section>
+    <section id="hr" hidden></section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
