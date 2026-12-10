@@ -15,7 +15,7 @@ const T = {
   myDocs: 'My documents',
   myDocsHint: 'You can replace a file as often as you need. You only see the latest file; HR can see earlier ones.',
   notYet: 'Not submitted',
-  submitted: (when, size) => `Submitted ${when} · ${size}`,
+  submitted: (when, size) => `Submitted ${when}, ${size}`,
   choose: 'Upload / replace',
   open: 'Open',
   uploading: 'Uploading…',
