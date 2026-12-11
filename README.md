@@ -31,7 +31,7 @@ Page/UI texts and code comments are English. Japanese copies (Japanese comments 
 ## Prerequisites
 
 - A Supabase project (versioning also worked on a **Free** project; the app itself was run on a Pro project only).
-- Node.js 20.6+ for `--env-file` (I used Node 24). `@supabase/supabase-js` **2.120.0** (the version that has the versioning APIs; pinned in `package.json` and in the page's CDN URL).
+- Node.js 20.6+ for `--env-file` (I used Node 24). `@supabase/supabase-js` **2.120.0** (the version I used; the announcement says 2.116.0 or later; pinned in `package.json` and in the page's CDN URL).
 - A demo user created in the dashboard (Authentication → Users → Add user → Create new user, **Auto confirm user** on). Use `example.com` addresses and a password you keep only locally.
 
 ## Steps (how-to)
@@ -77,9 +77,9 @@ Verified on 2026-12-10 from a clean copy: all scripts (English and `ja/`), both 
 ## Cost
 
 - Object versioning and lifecycle rules have **no price of their own**. **Old versions count toward Storage size** (the confirm dialog says so too). Docs on 2026-12-10: Free includes 1 GB of storage; Pro/Team include 100 GB, then **$0.0213 per GB-month**. Not checked against an invoice.
-- The app uses no Edge Functions. Each HR page load makes about 3 + (people × 3) requests; there is no polling. "Restore" stores the content again, so it adds another version's worth of space.
+- The app uses no Edge Functions. Each HR page load makes about 4 + (people × 3) requests; there is no polling. "Restore" stores the content again, so it adds another version's worth of space.
 - Estimate (mine): 100 new hires × 3 documents × 1 MB × 3 versions on average ≈ 0.9 GB, close to the Free 1 GB.
-- My run used a few hundred KB.
+- My run used a few hundred bytes (scripts) plus a few dozen KB of images (app).
 
 ## Security notes
 

@@ -150,7 +150,10 @@ async function uploadSlot(input) {
   status(T.uploading);
   // upsert: true = 上書き。バージョニングONなら、前のファイルは古い版として残る。
   const { error } = await store().upload(`${me.id}/${slot}`, file, { upsert: true, contentType: file.type || 'application/octet-stream' });
-  if (error) return status(T.error(error.message), true);
+  if (error) {
+    input.disabled = false;
+    return status(T.error(error.message), true);
+  }
   status(T.uploaded(T.slots[slot]));
   await renderNewHire();
 }

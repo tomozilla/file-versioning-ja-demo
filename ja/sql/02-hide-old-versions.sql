@@ -1,6 +1,6 @@
 -- 任意: ユーザーには、自分のファイルの「今の版」だけを見せる。
 -- 01-policies.sql の読み取りポリシーは古い版にも効く（古い版も storage.objects の
--- 行だから）。"archived_at is null" を足すと、古い版と削除マーカーが
+-- 行だから）。"archived_at is null" を足すと、古い版（と古い削除マーカー）が
 -- ユーザーから見えなくなる。副作用: ユーザーは古い版の一覧・ダウンロード・
 -- 戻すができなくなる。できるのはダッシュボードか、信頼できるサーバーだけ。
 drop policy if exists "doc-box: read own files" on storage.objects;
